@@ -6,17 +6,23 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width">
     <title> Colton Griffith</title>
+    <!--FAVICON-->
+    <link rel="shortcut icon" type="img/png" href="images/coding_icon.png">
+    <!--CSS-->
     <link rel="stylesheet" type="text/css" href="stylesheet/portfolio.css">
+    <link rel="stylesheet" type="text/css" href="stylesheet/css_portfolio_media.css">
 </head>
 <!--BODY-->
 
 <body class="background">
+
     <!--NAVBAR-->
     <div class="navbar">
         <a class="active" href="#home">Home</a>
+        <a href="#slideshow"></a>
         <a href="#about">About</a>
         <a href="#github">GitHub</a>
-        <a href="#contact">Contact</a>
+        <a href="#contact" onclick="openForm()" ondblclick="closeForm()">Contact</a>
     </div>
     <!--Breaks inserted to add space between navbar and first heading-->
     <br>
@@ -47,7 +53,60 @@
             </p>
         </strong>
     </div>
+    <!--SLIDESHOW-->
+    <div id="slideshow">
+        <div id="slideshow_background">
+            <div id="slideshow_container">
+                <!--Slide 1/6-->
+                <div class="mySlides fade">
+                    <img class="slideshow_images" src="images/tuxedo_CG.jpg" alt="Image of Colton">
+                    <div class="text">I am available to assist you with your tech needs.</div>
+                </div>
+                <!--Slide 2/6-->
+                <div class="mySlides fade">
+                    <img class="slideshow_images" src="images/HTML_CSS_and_JavaScript.jpg"
+                        alt="Image of HTML, Casacading Style Sheet, and JavaScript">
+                    <div class="text">I am a full-stack software developer,<br>trained in: <br>HTML, CSS, and JS,</div>
+                </div>
+                <!--Slide 3/6-->
+                <div class="mySlides fade">
+                    <img class="slideshow_images" src="images/Python.png" alt="Image of Python">
+                    <div class="text">the popular programming language Python,</div>
+                </div>
+                <!--Slide 4/6-->
+                <div class="mySlides fade">
+                    <img class="slideshow_images" src="images/C_Sharp_and_Dot_NET.png"
+                        alt="Image of C sharp and Dot Net">
+                    <div class="text">C#, .NET Framework, ASP.NET, MVC,</div>
+                </div>
+                <!--Slide 5/6-->
+                <div class="mySlides fade">
+                    <img class="slideshow_images" src="images/SQL_and_Database.jpg" alt="Image of sequel">
+                    <div class="text">back end development, databases, and SQL.</div>
+                </div>
+                <!--Slide 6/6-->
+                <div class="mySlides fade">
+                    <img class="slideshow_images" src="images/suit_CG.jpg" alt="Image of Colton">
+                    <div class="text"><a class="white-text contact" onclick="openForm()">Contact Me!</a></div>
+                </div>
 
+                <!--Previous and Next Buttons-->
+                <a class="Previous" onclick="plusSlides(-1)">&#10094;</a>
+                <a class="Next" onclick="plusSlides(1)">&#10095;</a>
+            </div>
+            <br>
+
+            <!--Slideshow Dots-->
+            <div style="text-align: center;">
+                <span class="dot" onclick="currentSlide (1)"></span>
+                <span class="dot" onclick="currentSlide (2)"></span>
+                <span class="dot" onclick="currentSlide (3)"></span>
+                <span class="dot" onclick="currentSlide (4)"></span>
+                <span class="dot" onclick="currentSlide (5)"></span>
+                <span class="dot" onclick="currentSlide (6)"></span>
+            </div>
+        </div>
+    </div>
     <!--ABOUT SECTION-->
     <div class="row" id="about">
         <!--Left Column-->
@@ -60,11 +119,12 @@
             <p>
                 I am a software developer who loves to code! My specialty is debugging code, finding and fixing errors.
                 <br>
-                <br>I am a graduate of <a rel="noopener" href="https://www.learncodinganywhere.com" target="_blank">The Tech
+                <br>I am a graduate of <a rel="noopener" href="https://www.learncodinganywhere.com" target="_blank">The
+                    Tech
                     Academy</a>'s Ai Developer Boot Camp, and trained in the following website and programming
                 languages: HTML, CSS, Javascript, SQL, C# <strong></strong> and more.
                 <br>
-                <br> I am a full-stack developer and would love to work with you on you project. <a
+                <br> I am a full-stack developer and would love to work with you on you project. <a onclick="openForm()"
                     href="#contact">Contact</a> me below!
             </p>
         </div>
@@ -77,7 +137,7 @@
             <p>
                 You can view my coding projects on my GitHub profile here:
                 <br>
-            <p>
+            <p class="center">
                 <a rel="noopener" href="https://github.com/ColtGriff2k" target="_blank">Colton's GitHub Profile</a>
             </p>
             </p>
@@ -90,26 +150,32 @@
     </div>
     <!--CONTACT SECTION-->
     <div class="row" id="contact">
-        <!--Contact Image, Left Column-->
-        <div class="column_2 column_tall">
-            <img src="images/suit_CG.jpg" alt="Image of Colton">
-        </div>
-        <!--Contact Form, Right Column-->
-        <div class="column_1 column_tall">
-            <h1>Contact</h1>
-            <!--This form specifies where and how to send the form data; we are leaving it blank-->
-            <form action="https://formspree.io/f/mldadggb
-            " method="post">
-                <!--Here we are utilizing a 3rd Party service to submit the contact form data, insert your formspree endpoint in the action attribute-->
-                <label>Name:</label>
-                <input type="text" placeholder="Please enter your name here">
-                <label>Email:</label>
-                <input type="text" id="email" name="Email Address" placeholder="Please enter your email address here">
-                <label>Message:</label>
-                <input type="text" id="message" name="Message" placeholder="Please write your message here">
+        <button onclick="openForm()" class="popup_button">CONTACT</button>
+        <!--Contact Form-->
+        <div class="form-popup" id="myForm">
+            <!--Contact Image, Left Column-->
+            <div class="column_2 column_tall">
+                <img src="images/suit_CG.jpg" alt="Image of Colton">
+            </div>
+            <!--Contact Form, Right Column-->
+            <div class="column_1 column_tall">
+                <h1>Contact</h1>
+                <!--This form specifies where and how to send the form data; we are leaving it blank-->
+                <form action="https://formspree.io/f/mldadggb
+            " method="post" class="form_container">
+                    <!--Here we are utilizing a 3rd Party service to submit the contact form data, insert your formspree endpoint in the action attribute-->
+                    <label>Name:</label>
+                    <input type="text" placeholder="Please enter your name here">
+                    <label>Email:</label>
+                    <input type="text" id="email" name="Email Address"
+                        placeholder="Please enter your email address here">
+                    <label>Message:</label>
+                    <input type="text" id="message" name="Message" placeholder="Please write your message here">
 
-                <input type="submit" value="SUBMIT">
-            </form>
+                    <button type="submit" class="btn">SUBMIT</button>
+                    <button type="button" class="btn cancel" onclick="closeForm()">CLOSE</button>
+                </form>
+            </div>
         </div>
     </div>
     <!--FOOTER-->
@@ -123,6 +189,8 @@
         <br>
         </p>
     </footer>
+    <!--JS-->
+    <script src="javascript/portfolio.js"></script>
 </body>
 
 </html>
